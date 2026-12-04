@@ -1,0 +1,6 @@
+
+<!doctype html><html lang="ur"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Murgi Farm Login</title><link rel="stylesheet" href="/static/style.css"></head>
+<body class="loginbody"><main class="loginbox"><div class="logo">🐔</div><h1>Murgi Farm</h1><p>Apne farm account mein login karein</p>
+{% with messages=get_flashed_messages() %}{% for m in messages %}<div class="flash">{{m}}</div>{% endfor %}{% endwith %}
+<form method="post"><label>Username</label><input name="username" required autocomplete="username"><label>Password</label><input name="password" type="password" required autocomplete="current-password"><button>Login</button></form>
+<small>Default login setup guide mein diya gaya hai. Pehli login ke baad password change karein.</small></main></body></html>
