@@ -1,6 +1,43 @@
+HEN_PRICE = 400
+EGG_PRICE = 45
+SADAPAY_NUMBER = "03710133024"# --- BUY HEN / MURGI FORM ---
+st.subheader("🐔 Buy Hen - Murgi Kharidain")
 
+hen_type = st.selectbox("Murgi Chunain", ["Farmi Hen", "Desi Hen"])
+hen_qty = st.number_input("Kitni Murgi Chahiye?", min_value=1, value=1)
+hen_total = hen_qty * HEN_PRICE
+
+st.info(f"Rate: 400 Rs / Murgi | Total: {hen_total} Rs")
+st.success(f"SadaPay Number: {SADAPAY_NUMBER} - Isi number pe paisa bhejein")
+hen_txid = st.text_input("SadaPay Transaction ID", key="hen_txid")
+
+if st.button("Buy Hen Confirm Karein"):
+    if hen_txid.strip() == "":
+        st.error("Transaction ID likhna zaroori hai")
+    else:
+        c.execute("INSERT INTO hen_orders (username, hen_type, qty, total, txid, status) VALUES (?,?,?,?,?,?)",
+                  (st.session_state.username, hen_type, hen_qty, hen_total, hen_txid, "Pending"))
+        conn.commit()
+        st.success("Murgi ka order Pending me chala gaya!")
 import os, sqlite3, secrets
-from functools import wraps
+from functools import wraps# --- SELL EGGS / ANDA FORM ---
+st.subheader("🥚 Sell Eggs - Anda Bechain")
+
+egg_qty = st.number_input("Kitne Ande?", min_value=1, value=1)
+egg_total = egg_qty * EGG_PRICE
+
+st.info(f"Rate: 45 Rs / Anda | Total: {egg_total} Rs")
+st.success(f"SadaPay Number: {SADAPAY_NUMBER}")
+egg_txid = st.text_input("SadaPay Transaction ID", key="egg_txid")
+
+if st.button("Sell Eggs Confirm Karein"):
+    if egg_txid.strip() == "":
+        st.error("Transaction ID likhna zaroori hai")
+    else:
+        c.execute("INSERT INTO egg_orders (username, qty, total, txid, status) VALUES (?,?,?,?,?)",
+                  (st.session_state.username, egg_qty, egg_total, egg_txid, "Pending"))
+        conn.commit()
+        st.success("Ande ka order Pending me chala gaya!")
 from datetime import datetime
 from flask import Flask, render_template, request, redirect, url_for, session, flash, jsonify
 from werkzeug.security import generate_password_hash, check_password_hash
